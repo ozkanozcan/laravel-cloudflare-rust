@@ -1,0 +1,36 @@
+[package]
+name = "laravel-cloudflare"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Cloudflare IP ranges, cached reload, scheduler hook and real client IP middleware for Laravel Rust"
+repository = "https://github.com/ozkanozcan/laravel-cloudflare-rust"
+readme = "README.md"
+documentation = "https://docs.rs/laravel-cloudflare"
+keywords = ["laravel", "cloudflare", "proxies", "client-ip", "ozsuite"]
+categories = ["web-programming", "network-programming"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, cache, middleware, commands and the scheduler hook.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+ipnet = "2"
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+thiserror = "2"
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "client_ip"
+required-features = ["laravel"]

@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-03
+
+### Added
+
+- Framework-independent core: `CloudflareProxies` (downloads `ips-v4` and `ips-v6`, strict validation),
+  `Ranges` (CIDR set with `contains`, IPv4-mapped IPv6 aware), the bundled snapshot of Cloudflare's ranges and
+  `client_ip`, which believes `CF-Connecting-IP` only from a trusted peer.
+- Laravel Rust integration behind the `laravel` feature: the `laravelcloudflare` config section
+  (`LARAVEL_CLOUDFLARE_*` variables), `CloudflareServiceProvider`, the cached `CloudflareService`, the
+  `cloudflare_client_ip` middleware with `replace_ip`, kernel trusted proxies through `trust_cloudflare_proxies`,
+  the `cloudflare:reload` and `cloudflare:view` commands, an optional daily scheduler hook and
+  `get_proxies_using` (the PHP `LaravelCloudflare::getProxiesUsing`).
