@@ -6,7 +6,7 @@ The Laravel Rust counterpart of [monicahq/laravel-cloudflare](https://github.com
 (created by Alexis Saettler and Ogün Karakuş, MIT licensed): fetch Cloudflare's IP ranges, cache them, reload them
 on a schedule, and get the real client IP only when the request really comes through Cloudflare.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x to 0.3.x) is in beta and its API may change before 1.0. All framework
 > code lives in the `integration` module behind the `laravel` feature, so a framework change only touches that layer.
 > The range client and the IP rules do not depend on the framework.
 
